@@ -63,7 +63,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getMultilineInput)
       .calledWith("terraform-init")
@@ -128,7 +128,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "foo",
@@ -158,7 +158,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getMultilineInput)
       .calledWith("terraform-init")
@@ -187,7 +187,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
 
@@ -244,7 +244,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "bar",
@@ -261,7 +261,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true); // Mocking `init-run-all` as true
@@ -319,7 +319,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "bar",
@@ -336,7 +336,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
@@ -398,7 +398,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "bar",
@@ -415,7 +415,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true);
@@ -475,7 +475,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "bar",
@@ -492,7 +492,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(false);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true); // Mocking `init-run-all` as true but not terragrunt
@@ -550,7 +550,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "bar",
@@ -567,7 +567,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
@@ -636,7 +636,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "bar",
@@ -653,7 +653,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
@@ -722,7 +722,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: "conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
           output: true,
         },
         "bar",
@@ -1033,7 +1033,7 @@ describe("action", () => {
     when(core.getInput)
       .calledWith("conftest-checks")
       .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       );
     await action();
 
@@ -1045,7 +1045,7 @@ terraform fmt -check
 terraform plan -no-color -input=false -out=plan.tfplan
 terraform show -no-color -json plan.tfplan | tee plan.json
 cat plan.json | tf-summarize -md
-conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform`);
+conftest test plan.json --no-color git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc`);
   });
 
   test("allowed to fail", async () => {
@@ -1244,9 +1244,9 @@ describe("sanitizeInput", () => {
     expect(sanitizeInput("`rm -rf *`")).toBe("rm-rf");
     expect(
       sanitizeInput(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc",
       ),
-    ).toBe("git::https://github.com/cds-snc/opa_checks.git//aws_terraform");
+    ).toBe("git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc");
     expect(
       sanitizeInput('-backend-config="key=aws/backend/default.tfstate"'),
     ).toBe('-backend-config="key=aws/backend/default.tfstate"');

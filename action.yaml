@@ -34,7 +34,7 @@ inputs:
   conftest-checks:
     description: 'Location of custom conftest check definitions, e.g. `git::https://github.com/user/repository.git`, `./conftest-checks`'
     required: false
-    default: 'git::https://github.com/cds-snc/opa_checks.git//aws_terraform'
+    default: 'git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc'
   directory:
     description: 'Directory with the *.tf files to validate'
     required: false

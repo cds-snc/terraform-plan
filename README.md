@@ -21,7 +21,7 @@ Use the following settings to control the action:
 | `comment-delete` | Delete previous comments made by the bot on the PR. Comments are deleted based on `comment-title` and `directory`. | false        |
 | `comment-title`  | The title to give the PR comment                                   | Plan changes |
 | `conftest-character-limit` | Character limit for Conftest output                      | 2000         |
-| `conftest-checks`| Location of custom conftest check definitions                      | git::https://github.com/cds-snc/opa_checks.git//aws_terraform |
+| `conftest-checks`| Location of custom conftest check definitions                      | git::https://github.com/cds-snc/opa_checks.git//aws_terraform?ref=afa12e10676e3c27bd261f6f8998ec7ac56b9cbc |
 | `directory`      | Directory with the `*.tf` files to validate                        | .            |
 | `github-token`   | GitHub Token used to add comment to PR (required to add comments). |              |
 | `plan-character-limit` | Character limit for Terraform plan output                    | 30000        |
