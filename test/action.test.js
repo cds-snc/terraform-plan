@@ -21,7 +21,10 @@ const {
   redactSecretsFromPlan,
 } = require("../src/action.js");
 const actionDirectory = path.dirname(require.resolve("../src/action.js"));
-const actionMetadata = fs.readFileSync(path.resolve(__dirname, "../action.yaml"), "utf8");
+const actionMetadata = fs.readFileSync(
+  path.resolve(__dirname, "../action.yaml"),
+  "utf8",
+);
 const defaultConftestChecksMatch = actionMetadata.match(
   /conftest-checks:[\s\S]*?default:\s*'([^']+)'/,
 );
@@ -72,9 +75,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("foo");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getMultilineInput)
       .calledWith("terraform-init")
       .mockReturnValue([
@@ -138,7 +139,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "foo",
@@ -167,9 +168,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("foo");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getMultilineInput)
       .calledWith("terraform-init")
       .mockReturnValue([
@@ -196,9 +195,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
 
     await action();
@@ -254,7 +251,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -270,9 +267,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true); // Mocking `init-run-all` as true
 
@@ -329,7 +324,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -345,9 +340,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
       .calledWith("init-run-all")
@@ -408,7 +401,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -424,9 +417,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true);
     getTerragruntVersion.mockReturnValue({ major: 0, minor: 97, patch: 0 });
@@ -485,7 +476,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -501,9 +492,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(false);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true); // Mocking `init-run-all` as true but not terragrunt
 
@@ -560,7 +549,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -576,9 +565,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
       .calledWith("init-run-all")
@@ -646,7 +633,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -662,9 +649,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
       .calledWith("init-run-all")
@@ -732,7 +717,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -1042,9 +1027,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("foo");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        DEFAULT_CONFTEST_CHECKS,
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     await action();
 
     expect(core.setFailed.mock.calls.length).toBe(1);
@@ -1055,7 +1038,7 @@ terraform fmt -check
 terraform plan -no-color -input=false -out=plan.tfplan
 terraform show -no-color -json plan.tfplan | tee plan.json
 cat plan.json | tf-summarize -md
-conftest test plan.json --no-color ${DEFAULT_CONFTEST_CHECKS}`);
+conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`);
   });
 
   test("allowed to fail", async () => {
