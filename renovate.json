@@ -3,8 +3,24 @@
   "extends": [
     "local>cds-snc/renovate-config"
   ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Keep TruffleHog version up to date in pr-test workflow env vars",
+      "managerFilePatterns": [
+        "^.github/workflows/pr-test\\.yaml$"
+      ],
+      "matchStrings": [
+        "TRUFFLEHOG_VERSION:\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "trufflesecurity/trufflehog",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
+  ],
   "postUpgradeTasks": {
     "commands": [
+      "pnpm sync:trufflehog-sha",
       "pnpm install",
       "pnpm build"
     ]

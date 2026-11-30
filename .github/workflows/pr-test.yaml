@@ -8,6 +8,7 @@ env:
   TERRAGRUNT_VERSION: 0.98.0
   TF_SUMMARIZE_VERSION: 0.3.5
   TRUFFLEHOG_VERSION: 3.90.12
+  TRUFFLEHOG_LINUX_AMD64_SHA256: 318fd1e8af68b54f4465437208582003a5948293ea401c5c67bb55f17e4e2102
 
 
 permissions:
@@ -152,8 +153,15 @@ jobs:
       - name: Install TruffleHog
         if: matrix.secret-scan == true
         run: |
-          curl -sSfL https://raw.githubusercontent.com/trufflesecurity/trufflehog/main/scripts/install.sh \
-            | sh -s -- -b /usr/local/bin v${{ env.TRUFFLEHOG_VERSION }}
+          set -euo pipefail
+          TRUFFLEHOG_ARCHIVE="trufflehog_${{ env.TRUFFLEHOG_VERSION }}_linux_amd64.tar.gz"
+          TRUFFLEHOG_URL="https://github.com/trufflesecurity/trufflehog/releases/download/v${{ env.TRUFFLEHOG_VERSION }}/${TRUFFLEHOG_ARCHIVE}"
+
+          curl -sSfL "$TRUFFLEHOG_URL" -o "$TRUFFLEHOG_ARCHIVE"
+          echo "${{ env.TRUFFLEHOG_LINUX_AMD64_SHA256 }}  $TRUFFLEHOG_ARCHIVE" | sha256sum -c -
+
+          tar -xzf "$TRUFFLEHOG_ARCHIVE" trufflehog
+          install -m 0755 trufflehog /usr/local/bin/trufflehog
 
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
