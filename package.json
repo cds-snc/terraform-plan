@@ -12,6 +12,7 @@
     "lint": "eslint src test",
     "prepare": "husky",
     "pre-commit": "pnpm format:write && pnpm build",
+    "sync:trufflehog-sha": "node scripts/sync-trufflehog-checksum.mjs",
     "test": "jest"
   },
   "engines": {
