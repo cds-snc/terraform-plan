@@ -139,7 +139,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "foo",
@@ -251,7 +251,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -324,7 +324,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -401,7 +401,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -476,7 +476,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -549,7 +549,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -633,7 +633,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -717,7 +717,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: `conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`,
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -1038,7 +1038,7 @@ terraform fmt -check
 terraform plan -no-color -input=false -out=plan.tfplan
 terraform show -no-color -json plan.tfplan | tee plan.json
 cat plan.json | tf-summarize -md
-conftest test plan.json --no-color --policy ${DEFAULT_CONFTEST_CHECKS}`);
+conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`);
   });
 
   test("allowed to fail", async () => {

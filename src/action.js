@@ -234,7 +234,7 @@ const action = async () => {
     {
       key: "conftest",
       depends: "show",
-      exec: `conftest test plan.json --no-color --policy ${conftestChecks}`,
+      exec: `conftest test plan.json --no-color --update ${conftestChecks}`,
       output: true,
     },
   ];
