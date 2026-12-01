@@ -21,6 +21,19 @@ const {
   redactSecretsFromPlan,
 } = require("../src/action.js");
 const actionDirectory = path.dirname(require.resolve("../src/action.js"));
+const actionMetadata = fs.readFileSync(
+  path.resolve(__dirname, "../action.yaml"),
+  "utf8",
+);
+const defaultConftestChecksMatch = actionMetadata.match(
+  /conftest-checks:[\s\S]*?default:\s*'([^']+)'/,
+);
+
+if (!defaultConftestChecksMatch) {
+  throw new Error("Unable to resolve default conftest-checks from action.yaml");
+}
+
+const DEFAULT_CONFTEST_CHECKS = defaultConftestChecksMatch[1];
 
 jest.mock("@actions/core");
 jest.mock("@actions/github");
@@ -62,9 +75,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("foo");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getMultilineInput)
       .calledWith("terraform-init")
       .mockReturnValue([
@@ -128,7 +139,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "foo",
@@ -157,9 +168,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("foo");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getMultilineInput)
       .calledWith("terraform-init")
       .mockReturnValue([
@@ -186,9 +195,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
 
     await action();
@@ -244,7 +251,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -260,9 +267,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true); // Mocking `init-run-all` as true
 
@@ -319,7 +324,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -335,9 +340,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
       .calledWith("init-run-all")
@@ -398,7 +401,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -414,9 +417,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true);
     getTerragruntVersion.mockReturnValue({ major: 0, minor: 97, patch: 0 });
@@ -475,7 +476,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -491,9 +492,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(false);
     when(core.getBooleanInput).calledWith("init-run-all").mockReturnValue(true); // Mocking `init-run-all` as true but not terragrunt
 
@@ -550,7 +549,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -566,9 +565,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
       .calledWith("init-run-all")
@@ -636,7 +633,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -652,9 +649,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("bar");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     when(core.getBooleanInput).calledWith("terragrunt").mockReturnValue(true);
     when(core.getBooleanInput)
       .calledWith("init-run-all")
@@ -722,7 +717,7 @@ describe("action", () => {
         {
           key: "conftest",
           depends: "show",
-          exec: "conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
+          exec: `conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`,
           output: true,
         },
         "bar",
@@ -1032,9 +1027,7 @@ describe("action", () => {
     when(core.getInput).calledWith("directory").mockReturnValue("foo");
     when(core.getInput)
       .calledWith("conftest-checks")
-      .mockReturnValue(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      );
+      .mockReturnValue(DEFAULT_CONFTEST_CHECKS);
     await action();
 
     expect(core.setFailed.mock.calls.length).toBe(1);
@@ -1045,7 +1038,7 @@ terraform fmt -check
 terraform plan -no-color -input=false -out=plan.tfplan
 terraform show -no-color -json plan.tfplan | tee plan.json
 cat plan.json | tf-summarize -md
-conftest test plan.json --no-color --update git::https://github.com/cds-snc/opa_checks.git//aws_terraform`);
+conftest test plan.json --no-color --update ${DEFAULT_CONFTEST_CHECKS}`);
   });
 
   test("allowed to fail", async () => {
@@ -1242,11 +1235,9 @@ describe("sanitizeInput", () => {
     expect(sanitizeInput("input with spaces")).toBe("inputwithspaces");
     expect(sanitizeInput("file;with|bad&chars$`")).toBe("filewithbadchars");
     expect(sanitizeInput("`rm -rf *`")).toBe("rm-rf");
-    expect(
-      sanitizeInput(
-        "git::https://github.com/cds-snc/opa_checks.git//aws_terraform",
-      ),
-    ).toBe("git::https://github.com/cds-snc/opa_checks.git//aws_terraform");
+    expect(sanitizeInput(DEFAULT_CONFTEST_CHECKS)).toBe(
+      DEFAULT_CONFTEST_CHECKS.replace("?", ""),
+    );
     expect(
       sanitizeInput('-backend-config="key=aws/backend/default.tfstate"'),
     ).toBe('-backend-config="key=aws/backend/default.tfstate"');
@@ -1259,6 +1250,11 @@ describe("sanitizeInput", () => {
     expect(sanitizeInput("version-1.2.3", { allowedChars: /[^0-9.]/g })).toBe(
       "1.2.3",
     );
+    expect(
+      sanitizeInput(DEFAULT_CONFTEST_CHECKS, {
+        allowedChars: /[^a-zA-Z0-9\-_/.+=:'"@?&]/g,
+      }),
+    ).toBe(DEFAULT_CONFTEST_CHECKS);
   });
 });
 

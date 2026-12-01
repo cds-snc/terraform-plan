@@ -16,6 +16,19 @@
       "depNameTemplate": "trufflesecurity/trufflehog",
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "description": "Keep default opa_checks policy ref pinned to the latest commit on main",
+      "managerFilePatterns": [
+        "^action\\.yaml$"
+      ],
+      "matchStrings": [
+        "git::https://github\\.com/cds-snc/opa_checks\\.git//aws_terraform\\?ref=(?<currentValue>[a-f0-9]{40})"
+      ],
+      "depNameTemplate": "cds-snc/opa_checks",
+      "datasourceTemplate": "github-refs",
+      "versioningTemplate": "git"
     }
   ],
   "postUpgradeTasks": {

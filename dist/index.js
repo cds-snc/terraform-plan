@@ -64533,7 +64533,9 @@ const action = async () => {
   const terraformInit = core.getMultilineInput("terraform-init");
   const terraformPlan = core.getMultilineInput("terraform-plan");
   const terragruntPlan = core.getMultilineInput("terragrunt-plan");
-  const conftestChecks = sanitizeInput(core.getInput("conftest-checks"));
+  const conftestChecks = sanitizeInput(core.getInput("conftest-checks"), {
+    allowedChars: /[^a-zA-Z0-9\-_/.+=:'"@?&]/g,
+  });
   const token = core.getInput("github-token");
   const octokit = token !== "false" ? github.getOctokit(token) : undefined;
 
