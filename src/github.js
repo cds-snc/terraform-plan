@@ -31,9 +31,9 @@ const commentTemplate = `<!-- terraform-plan: {{ title }}::{{ directory }} -->
 <details>
 <summary>Show Init results</summary>
 
-\`\`\`sh
-{{ results.init.output }}
-\`\`\`
+{{ initFence }}sh
+{{ initOutput|safe }}
+{{ initFence }}
 
 </details>
 
@@ -42,18 +42,18 @@ const commentTemplate = `<!-- terraform-plan: {{ title }}::{{ directory }} -->
 <details>
 <summary>Show Validate results</summary>
 
-\`\`\`sh
-{{ results.validate.output }}
-\`\`\`
+{{ validateFence }}sh
+{{ validateOutput|safe }}
+{{ validateFence }}
 
 </details>
 
 {% endif -%}
 {% if not results.fmt.isSuccess and format|length -%}
 **🧹 &nbsp; Format:** run \`terraform fmt\` to fix the following: 
-\`\`\`sh
-{{ format }}
-\`\`\`
+{{ formatFence }}sh
+{{ format|safe }}
+{{ formatFence }}
 {% endif -%}
 
 {% if not skipPlan -%}
@@ -69,7 +69,7 @@ Plan: {{ changesLine }}
 <details>
 <summary>Show summary</summary>
 
-{{ results.summary.output }}
+{{ summaryOutput }}
 
 </details>
 
@@ -82,19 +82,19 @@ Plan: {{ changesLine }}
 <details>
 <summary>Show plan</summary>
 
-\`\`\`terraform
+{{ planFence }}terraform
 {{ plan|safe|truncate(planLimit) }}
-\`\`\`
+{{ planFence }}
 
 </details>
 
-{% if not skipConftest and results.conftest.output -%}
+{% if not skipConftest and conftestOutput -%}
 <details>
 <summary>Show Conftest results</summary>
 
-\`\`\`sh
-{{ results.conftest.output|safe|truncate(conftestLimit) }}
-\`\`\`
+{{ conftestFence }}sh
+{{ conftestOutput|safe|truncate(conftestLimit) }}
+{{ conftestFence }}
 
 </details>
 {% endif -%}
@@ -167,14 +167,59 @@ const addComment = async (
   alarmCoverage,
   aiSummary,
 ) => {
-  const format = cleanFormatOutput(results.fmt.output);
-  const plan = skipPlan ? "" : removePlanRefresh(results.plan.output);
+  const normalizeLineEndings = (text) => (text || "").replace(/\r\n?/g, "\n");
+  const longestRun = (text, char) => {
+    let longest = 0;
+    let current = 0;
+    for (const c of text) {
+      if (c === char) {
+        current += 1;
+        if (current > longest) {
+          longest = current;
+        }
+      } else {
+        current = 0;
+      }
+    }
+    return longest;
+  };
+  const codeFenceFor = (text) => {
+    const normalized = normalizeLineEndings(text);
+    const backtickSize = Math.max(3, longestRun(normalized, "`") + 1);
+    const tildeSize = Math.max(3, longestRun(normalized, "~") + 1);
+
+    if (backtickSize <= tildeSize) {
+      return "`".repeat(backtickSize);
+    }
+    return "~".repeat(tildeSize);
+  };
+  const escapeMarkdownInline = (text) =>
+    normalizeLineEndings(text).replace(/([\\`*_{}\[\]()#+\-.!|>])/g, "\\$1");
+
+  const initOutput = normalizeLineEndings(results.init?.output);
+  const validateOutput = normalizeLineEndings(results.validate?.output);
+  const format = normalizeLineEndings(cleanFormatOutput(results.fmt?.output || ""));
+  const plan = skipPlan
+    ? ""
+    : normalizeLineEndings(removePlanRefresh(results.plan?.output || ""));
+  const conftestOutput = normalizeLineEndings(results.conftest?.output);
+  const summaryOutput = escapeMarkdownInline(results.summary?.output || "");
   const comment = nunjucks.renderString(commentTemplate, {
     changes: changes,
     changesLine: generateChangesLine(changes),
     plan: plan,
+    planFence: codeFenceFor(plan),
+    conftestOutput: conftestOutput,
+    conftestFence: codeFenceFor(conftestOutput),
     format: format,
+    formatFence: codeFenceFor(format),
     results: results,
+    initOutput: initOutput,
+    validateOutput: validateOutput,
+    initFence: codeFenceFor(initOutput),
+    validateFence: codeFenceFor(validateOutput),
+    summaryOutput: summaryOutput,
+    summaryFence: codeFenceFor(summaryOutput),
     title: title,
     directory: directory,
     planLimit: planLimit,
