@@ -194,11 +194,13 @@ const addComment = async (
     return "~".repeat(tildeSize);
   };
   const escapeMarkdownInline = (text) =>
-    normalizeLineEndings(text).replace(/([\\`*_{}\[\]()#+\-.!|>])/g, "\\$1");
+    normalizeLineEndings(text).replace(/([\\`*_{}[\]()#+\-.!|>])/g, "\\$1");
 
   const initOutput = normalizeLineEndings(results.init?.output);
   const validateOutput = normalizeLineEndings(results.validate?.output);
-  const format = normalizeLineEndings(cleanFormatOutput(results.fmt?.output || ""));
+  const format = normalizeLineEndings(
+    cleanFormatOutput(results.fmt?.output || ""),
+  );
   const plan = skipPlan
     ? ""
     : normalizeLineEndings(removePlanRefresh(results.plan?.output || ""));
