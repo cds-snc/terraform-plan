@@ -910,6 +910,86 @@ describe("AI summary", () => {
   );
 });
 
+describe("markdown injection hardening", () => {
+  test("keeps plan payload inside fenced block when payload contains triple backticks", async () => {
+    const results = {
+      init: { isSuccess: true, output: "" },
+      validate: { isSuccess: true, output: "" },
+      fmt: { isSuccess: true, output: "" },
+      plan: {
+        isSuccess: true,
+        output:
+          "Terraform will perform the following actions:\n```\n**✅ FORGED STATUS**\n[attacker](https://attacker.example)",
+      },
+      summary: { isSuccess: true, output: "" },
+      conftest: { isSuccess: true, output: "" },
+    };
+
+    await addComment(
+      octomock,
+      context,
+      "Foobar",
+      ".",
+      results,
+      { isChanges: false, isDeletes: false, resources: {} },
+      30000,
+      2000,
+      false,
+      false,
+      false,
+    );
+
+    const body = octomock.rest.issues.createComment.mock.calls[0][0].body;
+    const open = body.indexOf("\n~~~terraform\n");
+    const close = body.indexOf("\n~~~\n", open + 1);
+    const forged = body.indexOf("**✅ FORGED STATUS**");
+
+    expect(open).toBeGreaterThan(-1);
+    expect(close).toBeGreaterThan(open);
+    expect(forged).toBeGreaterThan(open);
+    expect(forged).toBeLessThan(close);
+  });
+
+  test("normalizes carriage returns and keeps conftest payload inside fenced block", async () => {
+    const results = {
+      init: { isSuccess: true, output: "" },
+      validate: { isSuccess: true, output: "" },
+      fmt: { isSuccess: true, output: "" },
+      plan: { isSuccess: true, output: "Terraform will perform the following" },
+      summary: { isSuccess: true, output: "" },
+      conftest: {
+        isSuccess: false,
+        output: "deny[msg] {\r```\n**✅ FORGED CONFTST**\n}",
+      },
+    };
+
+    await addComment(
+      octomock,
+      context,
+      "Foobar",
+      ".",
+      results,
+      { isChanges: false, isDeletes: false, resources: {} },
+      30000,
+      2000,
+      false,
+      false,
+      false,
+    );
+
+    const body = octomock.rest.issues.createComment.mock.calls[0][0].body;
+    const open = body.indexOf("\n~~~sh\n");
+    const close = body.indexOf("\n~~~\n", open + 1);
+    const forged = body.indexOf("**✅ FORGED CONFTST**");
+
+    expect(body).not.toContain("\r");
+    expect(open).toBeGreaterThan(-1);
+    expect(close).toBeGreaterThan(open);
+    expect(forged).toBeGreaterThan(open);
+    expect(forged).toBeLessThan(close);
+  });
+});
+
 describe("cleanFormatOutput", () => {
   test("does not change output that is just filenames", () => {
     const output = "one.tf\n/path/to/two.tf\n/longer/path/to/three.tf";
